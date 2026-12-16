@@ -1,0 +1,17 @@
+Install these 4 design skills globally, then use them as the design guide for this app so the UI doesn't look AI-generated.
+1. Install:
+npx skills add pbakaus/impeccable -g -y
+npx skills add nextlevelbuilder/ui-ux-pro-max-skill -g -y
+npx skills add mengto/skills --skill no-ai-design-slop -g -y
+npx skills add emilkowalski/skills --skill animate-expo -g -y
+2. Read each installed SKILL.md fully before writing any UI code.
+3. Each skill has one job:
+- ui-ux-pro-max: pick the design system (style, palette, type pairing). Use it only if the app has no design system yet. If brand tokens, fonts or colors already exist, keep them and don't replace them.
+- impeccable: design and build every screen and component. Follow its direction for hierarchy, layout, typography, spacing and UX copy.
+- animate-expo: all motion, gestures, sheets, transitions and haptics. Animate only where it has a purpose.
+- no-ai-design-slop: the final check. Before calling any screen done, audit it against this skill and remove what it flags.
+4. Rules:
+- One design system for the whole app. No one-off colors, sizes or fonts.
+- Use real content and realistic data, not lorem ipsum or placeholder stats.
+- When skills disagree, the existing brand wins first, then impeccable.
+5. For each screen, finish with a short note on what no-ai-design-slop flagged and what you changed.
