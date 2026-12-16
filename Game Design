@@ -1,0 +1,27 @@
+13. Build the first playable version Video 10:07
+Build an ultra-realistic, fully playable 3D first-person shooter game inspired by Counter-Strike. The game should capture the visual quality, atmosphere, responsiveness, and immersive experience of a modern AAA FPS game.
+Focus on the following:
+- Realistic graphics: High-quality 3D environments, detailed textures, dynamic lighting, realistic shadows, reflections, and atmospheric effects.
+- Immersive gameplay: Smooth first-person movement, jumping, crouching, sprinting, aiming, reloading, and responsive controls.
+- Weapon system: Multiple fictional weapons with detailed 3D models, smooth animations, visual recoil effects, muzzle flashes, and weapon switching.
+- Sound effects: Immersive gunfire, footsteps, reload sounds, environmental ambience, and spatial 3D audio.
+- Game environment: Create a detailed, Counter-Strike-inspired map with buildings, corridors, open areas, crates, and realistic environmental objects.
+- AI opponents: Intelligent enemy bots that navigate the environment, react to the player, and provide challenging gameplay.
+- Game mechanics: Health, ammunition, team-based gameplay, round timers, kill tracking, scoreboards, and win/lose conditions.
+- User interface: A professional main menu, minimal FPS HUD, crosshair, minimap, weapon selector, and pause menu.
+- Performance: Optimize rendering, animations, and gameplay for a smooth, high-FPS experience.
+Use the most suitable technologies, 3D assets, textures, and audio resources available to achieve the highest possible visual quality.
+Do not build a basic prototype or a low-poly demo. Build a polished, immersive, and genuinely playable game with realistic visuals, satisfying sound design, smooth animations, and attention to small details. Prioritize functionality and visual quality equally, and test the core gameplay before considering the project complete.
+Breakwater, the second pass
+14. Refine the visuals, sound and gameplay
+Upgrade the existing game to look and feel like a professionally developed, commercially released AAA first-person shooter, taking visual inspiration from Counter-Strike 2 and modern Unreal Engine 5 games.
+- Photorealistic characters: Replace basic character models with highly detailed 3D humans featuring realistic body proportions, facial features, skin textures, clothing, fabric details, and natural body movements. Characters should feel like actual humans, not robotic or low-poly figures.
+- Ultra-realistic graphics: Implement high-resolution textures, physically based materials (PBR), realistic reflections, ambient occlusion, dynamic lighting, soft shadows, and cinematic color grading.
+- Detailed environments: Create authentic-looking buildings, weathered walls, damaged concrete, detailed doors, windows, vegetation, dust particles, and environmental objects. Every surface should have realistic depth and texture.
+- First-person immersion: Include highly detailed hands, gloves, sleeves, and fictional weapon models, with fluid animations, subtle camera movements, and natural transitions between actions.
+- Human-like animations: Implement smooth walking, running, jumping, crouching, breathing, and natural character reactions. Avoid stiff or unnatural movements.
+- Immersive sound design: Add high-quality spatial audio, surface-dependent footsteps, environmental echoes, equipment sounds, and atmospheric background sounds.
+- Visual effects: Include cinematic particles, volumetric lighting, realistic smoke, dynamic environmental effects, and subtle motion blur.
+- Polished gameplay: Maintain responsive controls, challenging AI opponents, functional game mechanics, a professional HUD, and smooth performance.
+Use high-quality, properly licensed 3D assets, textures, animations, and audio resources wherever possible. Do not rely on primitive shapes, placeholder models, or cartoon-style graphics.
+The final result should look like an actual video game available on Steam, not an AI-generated browser demo. Prioritize photorealism, human-like characters, immersive gameplay, and professional production quality. Make it visually impressive from the very first frame while ensuring the game remains fully playable.
