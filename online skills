@@ -1,0 +1,79 @@
+Reusable agent skills for Expo and React Native apps
+
+This guide is intended for use in future mobile repositories. Install the engineering skills locally so the same instructions and references travel with each project, and use the architecture and design responsibilities below to avoid conflicting guidance.
+
+## Engineering skills (six installed in Fashion 360)
+
+| Skill | Source | When to use |
+|---|---|---|
+| `vercel-react-native-skills` | [Vercel](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-native-skills) | React Native implementation, efficient rendering, lists, images and native patterns |
+| `vercel-composition-patterns` | [Vercel](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns) | Reusable component APIs, composition, shared state and providers |
+| `expo-router` | [Expo](https://github.com/expo/skills/tree/759923e0f388dbdab41d014a47fbf87a74bf6621/plugins/expo/skills/expo-router) | Routes, navigation, tabs, deep linking, modals and sheets |
+| `expo-data-fetching` | [Expo](https://github.com/expo/skills/tree/759923e0f388dbdab41d014a47fbf87a74bf6621/plugins/expo/skills/expo-data-fetching) | API integration, request lifecycle, caching, offline reads and errors |
+| `expo-ui` | [Expo](https://github.com/expo/skills/tree/759923e0f388dbdab41d014a47fbf87a74bf6621/plugins/expo/skills/expo-ui) | Native SwiftUI/Jetpack Compose controls through `@expo/ui`, with cross-platform fallbacks |
+| `react-native-best-practices` | [Callstack](https://github.com/callstackincubator/agent-skills/tree/59e9d17446a248b21d86f078fcd0bd2d36db1ca4/skills/react-native-best-practices) | Measured performance profiling, startup, rendering, memory, bundle size and native work |
+
+### Install in a new repository
+
+From the target Expo project root, use the standard skills installer for current upstream versions. The commands install agent instructions and supporting references at project scope.
+
+```sh
+npx skills add vercel-labs/agent-skills --skill vercel-react-native-skills vercel-composition-patterns --project -a codex -y
+npx skills add expo/skills --skill expo-router expo-data-fetching expo-ui --project -a codex -y
+npx skills add callstackincubator/agent-skills --skill react-native-best-practices --project -a codex -y
+```
+
+Check the skill installation paths printed by the CLI. The project-local CLI typically uses `.agents/skills/`; reference those paths in the new project's `AGENTS.md` or adapt the architecture skill's routing links accordingly.
+
+For the exact reviewed Fashion 360 versions, copy the six complete `skills/<name>/` directories from this project into the target repository's `skills/` directory, preserving references, scripts, and license notices. This is the repository-owned installation layout used by Fashion 360. The pinned source links above identify the exact upstream snapshots. The directory names match their declared skill names.
+
+## Design skills (previously installed globally)
+
+| Skill | Source | Responsibility |
+|---|---|---|
+| `ui-ux-pro-max` | [Nextlevelbuilder](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Choose the system when no existing brand or design system applies |
+| `impeccable` | [pbakaus](https://github.com/pbakaus/impeccable) | Screen and component design, typography, hierarchy, spacing and copy |
+| `animate-expo` | [Emil Kowalski](https://github.com/emilkowalski/skills) | Purposeful mobile motion, gestures, transitions and haptics |
+| `no-ai-design-slop` | [Meng To](https://github.com/mengto/skills) | Final rendered UI audit and specific corrections |
+
+```sh
+npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -g -y
+npx skills add pbakaus/impeccable -g -y
+npx skills add emilkowalski/skills --skill animate-expo -g -y
+npx skills add mengto/skills --skill no-ai-design-slop -g -y
+```
+
+The globally installed skill paths are `~/.agents/skills/<name>/SKILL.md` on the current machine. On a different machine use the path printed by its installer.
+
+## Reuse the architecture skill
+
+Copy the complete [enterprise-mobile directory](../skills/enterprise-mobile/) into `skills/enterprise-mobile/` in the target project. It contains the main `SKILL.md` and four detailed reference documents on presentation, configuration, data boundaries, and platform delivery. It defines the authority and lifecycle of configuration, data isolation, localization, native compatibility, verification and incremental feature architecture. Adapt only the project-specific paths and SDK conventions to the new app.
+
+Add this guidance to the target project's `AGENTS.md` (paths assume the Fashion 360 `skills/` layout):
+
+```markdown
+## Architecture and design workflow
+
+For all app features, read `skills/enterprise-mobile/SKILL.md` and its relevant references before planning or implementation. Load the engineering skills listed in its routing table when their corresponding tasks apply. Verify platform APIs against documentation for the installed Expo SDK. Preserve existing architecture and introduce abstractions or dependencies only for concrete requirements.
+
+For UI work, read the full SKILL.md of ui-ux-pro-max, impeccable, animate-expo and no-ai-design-slop before writing UI code. Preserve existing design tokens, brand colors and fonts. Use ui-ux-pro-max to establish a design system if none exists. Use impeccable for layout, typography, spacing, and copy. Use animate-expo for purposeful motion and interactions. Audit each completed rendered screen with no-ai-design-slop and report the issues corrected.
+
+Keep one semantic design system and localized user-facing copy, use real product content, and follow the enterprise-mobile architecture boundaries. The existing brand and approved design system govern visual choices, followed by impeccable. The architecture standard governs data ownership, security, configuration, dependency choices and compatibility. Use version-matched official Expo documentation for platform APIs. Run lint/typecheck and applicable tests. Report unavailable verification and per-screen audit results.
+```
+
+## Optional additions when a requirement exists
+
+| Skill | Source | Trigger |
+|---|---|---|
+| `expo-module` | [Expo](https://skills.sh/expo/skills/expo-module) | Custom Swift/Kotlin native modules |
+| `expo-upgrade` | [Expo](https://skills.sh/expo/skills/expo-upgrade) | SDK or dependency migrations |
+| `eas-workflows` | [Expo](https://skills.sh/expo/skills/eas-workflows) | CI/CD and EAS builds |
+| `eas-app-stores` | [Expo](https://skills.sh/expo/skills/eas-app-stores) | Store submission and release |
+| `supabase-postgres-best-practices` | [Supabase](https://skills.sh/supabase/agent-skills/supabase-postgres-best-practices) | Backend database work if Supabase is chosen |
+| `appllama-usage` and `appllama-app-design-skill` | [Appllama](https://github.com/Appllama/appllama-skills) | Competitor-flow design research and simulator verification. Research MCP requires paid access. |
+
+The optional skills are evaluated candidates, not part of the six-skill local installation. Existing Codex Superpowers skills can support systematic debugging, planning, testing, code review and verification.
+
+## Maintenance
+
+Vendored upstream instructions in Fashion 360 are pinned to the commits linked in the table. Before updating a skill, review upstream changes and confirm compatibility with the app's installed Expo version. Keep the local architecture standard in control of configuration, dependency decisions, security and release behavior. Record the source revision for updated snapshots. Load only task-relevant engineering references to keep context focused.
