@@ -1,0 +1,144 @@
+# Reusable agent skills for Expo and React Native apps
+
+This guide is intended for use in future mobile repositories. Install reusable engineering and design skills globally, then use each repository’s architecture standard and AGENTS.md to route relevant tasks. For teams, record reviewed versions and share setup instructions so contributors use consistent skill revisions.
+
+## Engineering skills (six installed globally)
+
+| Skill | Source | When to use |
+|---|---|---|
+| `vercel-react-native-skills` | [Vercel](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-native-skills) | React Native implementation, efficient rendering, lists, images and native patterns |
+| `vercel-composition-patterns` | [Vercel](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns) | Reusable component APIs, composition, shared state and providers |
+| `expo-router` | [Expo](https://github.com/expo/skills/tree/759923e0f388dbdab41d014a47fbf87a74bf6621/plugins/expo/skills/expo-router) | Routes, navigation, tabs, deep linking, modals and sheets |
+| `expo-data-fetching` | [Expo](https://github.com/expo/skills/tree/759923e0f388dbdab41d014a47fbf87a74bf6621/plugins/expo/skills/expo-data-fetching) | API integration, request lifecycle, caching, offline reads and errors |
+| `expo-ui` | [Expo](https://github.com/expo/skills/tree/759923e0f388dbdab41d014a47fbf87a74bf6621/plugins/expo/skills/expo-ui) | Native SwiftUI/Jetpack Compose controls through `@expo/ui`, with cross-platform fallbacks |
+| `react-native-best-practices` | [Callstack](https://github.com/callstackincubator/agent-skills/tree/59e9d17446a248b21d86f078fcd0bd2d36db1ca4/skills/react-native-best-practices) | Measured performance profiling, startup, rendering, memory, bundle size and native work |
+
+### Install globally on a development machine
+
+Use the standard skills installer for current upstream versions. These commands install agent instructions and supporting references at user scope, so a single installation is available across projects.
+
+```sh
+npx skills add vercel-labs/agent-skills --skill vercel-react-native-skills vercel-composition-patterns -g -a codex -y
+npx skills add expo/skills --skill expo-router expo-data-fetching expo-ui -g -a codex -y
+npx skills add callstackincubator/agent-skills --skill react-native-best-practices -g -a codex -y
+```
+
+The global skills directory on this machine is `~/.agents/skills/`. Check the paths printed by the installer on other machines and adapt repository instructions if necessary.
+
+Fashion 360 uses global copies of the original six engineering skill snapshots linked in the table. For repeatable team onboarding, install the individual skill directories from those reviewed Git commits into each developer’s global skill directory, preserving references, scripts and license notices. The directory names match their declared skill names.
+
+## Design skills (previously installed globally)
+
+| Skill | Source | Responsibility |
+|---|---|---|
+| `ui-ux-pro-max` | [Nextlevelbuilder](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Choose the system when no existing brand or design system applies |
+| `impeccable` | [pbakaus](https://github.com/pbakaus/impeccable) | Screen and component design, typography, hierarchy, spacing and copy |
+| `animate-expo` | [Emil Kowalski](https://github.com/emilkowalski/skills) | Purposeful mobile motion, gestures, transitions and haptics |
+| `no-ai-design-slop` | [Meng To](https://github.com/mengto/skills) | Final rendered UI audit and specific corrections |
+
+```sh
+npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -g -y
+npx skills add pbakaus/impeccable -g -y
+npx skills add emilkowalski/skills --skill animate-expo -g -y
+npx skills add mengto/skills --skill no-ai-design-slop -g -y
+```
+
+The globally installed skill paths are `~/.agents/skills/<name>/SKILL.md` on the current machine. On a different machine use the path printed by its installer.
+
+## Backend, observability, state, testing and delivery skills
+
+These fifteen additional skills are installed globally alongside the original engineering and design skills. Use the application architecture standard for feature-level decisions and load each specialist only when its responsibility applies.
+
+| Skill | Upstream | Responsibility |
+|---|---|---|
+| `supabase` | [Supabase](https://github.com/supabase/agent-skills) | Authentication, storage, database API, realtime, Edge Functions and migrations |
+| `supabase-postgres-best-practices` | [Supabase](https://github.com/supabase/agent-skills) | SQL, indexes, RLS, schema design, connection management and query plans |
+| `sentry-react-native-sdk` | [Sentry](https://github.com/getsentry/sentry-for-ai) | Technical observability, native crashes, tracing, logging and runtime performance |
+| `sentry-fix-issues` | [Sentry](https://github.com/getsentry/sentry-for-ai) | Production issue investigation and verified fixes |
+| `logging-best-practices` | [Boris Tane](https://github.com/boristane/agent-skills) | Structured operational logs and correlation |
+| `tanstack-query-best-practices` | [DeckardGer](https://github.com/DeckardGer/tanstack-agent-skills) | Asynchronous server state, caching, mutation lifecycle and invalidation |
+| `zustand-state-management` | [Mindrally](https://github.com/mindrally/skills) | Shared client state, selectors and scoped persistence |
+| `security-review` | [Sentry](https://github.com/getsentry/skills) | Evidence-based security review |
+| `agent-device` | [Callstack](https://github.com/callstack/agent-device) | Simulator and emulator interaction, screenshots and flow verification |
+| `react-native-testing` | [Callstack](https://github.com/callstack/react-native-testing-library) | Version-aware component and integration tests |
+| `maestro-mobile-testing` | [Tovimx](https://github.com/tovimx/maestro-mobile-testing-skill) | End-to-end native app flow tests |
+| `instrument-product-analytics` | [PostHog pinned snapshot](https://github.com/posthog/skills/tree/283b77f612f93fc2a5e722ba579f2bc16b2e717e/skills/omnibus/instrument-product-analytics) | Meaningful product behavior events |
+| `instrument-feature-flags` | [PostHog pinned snapshot](https://github.com/posthog/skills/tree/283b77f612f93fc2a5e722ba579f2bc16b2e717e/skills/omnibus/instrument-feature-flags) | Feature rollout and experiment instrumentation |
+| `eas-workflows` | [Expo](https://github.com/expo/skills) | CI/CD workflow configuration |
+| `eas-app-stores` | [Expo](https://github.com/expo/skills) | Store release and submission workflows |
+
+### Global installation commands
+
+```sh
+npx skills add supabase/agent-skills --skill supabase supabase-postgres-best-practices -g -a codex -y
+npx skills add getsentry/sentry-for-ai --skill sentry-react-native-sdk sentry-fix-issues -g -a codex -y
+npx skills add boristane/agent-skills --skill logging-best-practices -g -a codex -y
+npx skills add DeckardGer/tanstack-agent-skills --skill tanstack-query-best-practices -g -a codex -y
+npx skills add mindrally/skills --skill zustand-state-management -g -a codex -y
+npx skills add getsentry/skills --skill security-review -g -a codex -y
+npx skills add callstack/agent-device --skill agent-device -g -a codex -y
+npx skills add callstack/react-native-testing-library --skill react-native-testing -g -a codex -y
+npx skills add tovimx/maestro-mobile-testing-skill --skill maestro-mobile-testing -g -a codex -y
+npx skills add expo/skills --skill eas-workflows eas-app-stores -g -a codex -y
+```
+
+The originally shortlisted Jezweb TanStack skill is absent from its current repository. The selected replacement is `tanstack-query-best-practices` from DeckardGer, which includes query keys, caching, mutations, offline support and error handling.
+
+The PostHog team removed the generated omnibus mirror from its current repository. Install the last published snapshot containing both official instrumentation skills, using Codex's skill-installer helper:
+
+```sh
+python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
+  --repo posthog/skills \
+  --ref 283b77f612f93fc2a5e722ba579f2bc16b2e717e \
+  --path skills/omnibus/instrument-product-analytics skills/omnibus/instrument-feature-flags \
+  --dest ~/.agents/skills
+```
+
+Alternatively, clone `posthog/skills`, check out that commit, and copy the two complete `skills/omnibus/` skill directories to the user's global skills directory. For PostHog implementation verify the current official SDK documentation. As of this installation, the historical snapshot is a reference and the current upstream agent plugin is available separately.
+
+### Runtime architecture decisions
+
+| Concern | Default responsibility |
+|---|---|
+| Backend and business authority | Supabase database, auth, RLS, storage and approved server operations |
+| Server data and cache | TanStack Query when adopted, scoped by response identity. Feature repositories own queries and mutations. |
+| Shared client-only state | Zustand when justified, using small domain stores and selective subscriptions. |
+| Local UI and form state | React state and the selected form library where complexity warrants one. |
+| Shared component design | Vercel Composition Patterns, Expo UI, semantic design tokens and localized labels. |
+| Operational telemetry | Shared structured logger, safe correlation metadata and selected monitoring adapter. Sentry for mobile errors and performance when selected. |
+| Backend operations | Supabase logs and monitoring, versioned schema and query contracts. |
+| Product analytics and rollout | PostHog when selected, typed event/flag schema, consent and safe defaults. |
+| Quality | React Native Testing Library, Agent Device, Maestro and evidence-based security review as applicable. |
+| Release | EAS workflow and store release guidance, with environment/runtime compatibility and user-authorized publishing. |
+
+Installing skills supplies agent guidance. App dependencies, testing CLIs, credentials, service accounts, telemetry and releases are configured separately when authorized. For paid services verify plan requirements. Treat third-party skill examples as implementation references, with current SDK documentation and project architecture governing decisions. Review upstream instructions and security reports before executing any scripts.
+
+## Reuse the architecture skill
+
+Copy the complete [enterprise-mobile directory](../skills/enterprise-mobile/) into `skills/enterprise-mobile/` in the target project. It contains the main `SKILL.md` and four detailed reference documents on presentation, configuration, data boundaries, and platform delivery. It defines the authority and lifecycle of configuration, data isolation, localization, native compatibility, verification and incremental feature architecture. Adapt only the project-specific paths and SDK conventions to the new app.
+
+Add this guidance to the target project’s `AGENTS.md` (the custom architecture skill lives in `skills/` and third-party skills are global):
+
+```markdown
+## Architecture and design workflow
+
+For all app features, read `skills/enterprise-mobile/SKILL.md` and its relevant references before planning or implementation. Load the engineering skills listed in its routing table when their corresponding tasks apply. Verify platform APIs against documentation for the installed Expo SDK. Preserve existing architecture and introduce abstractions or dependencies only for concrete requirements.
+
+For UI work, read the full SKILL.md of ui-ux-pro-max, impeccable, animate-expo and no-ai-design-slop before writing UI code. Preserve existing design tokens, brand colors and fonts. Use ui-ux-pro-max to establish a design system if none exists. Use impeccable for layout, typography, spacing, and copy. Use animate-expo for purposeful motion and interactions. Audit each completed rendered screen with no-ai-design-slop and report the issues corrected.
+
+Keep one semantic design system and localized user-facing copy, use real product content, and follow the enterprise-mobile architecture boundaries. The existing brand and approved design system govern visual choices, followed by impeccable. The architecture standard governs data ownership, security, configuration, dependency choices and compatibility. Use version-matched official Expo documentation for platform APIs. Run lint/typecheck and applicable tests. Report unavailable verification and per-screen audit results.
+```
+
+## Optional additions when a requirement exists
+
+| Skill | Source | Trigger |
+|---|---|---|
+| `expo-module` | [Expo](https://skills.sh/expo/skills/expo-module) | Custom Swift/Kotlin native modules |
+| `expo-upgrade` | [Expo](https://skills.sh/expo/skills/expo-upgrade) | SDK or dependency migrations |
+| `appllama-usage` and `appllama-app-design-skill` | [Appllama](https://github.com/Appllama/appllama-skills) | Competitor-flow design research and simulator verification. Research MCP requires paid access. |
+
+The optional skills are evaluated candidates for later installation. Existing Codex Superpowers skills can support systematic debugging, planning, testing, code review and verification.
+
+## Maintenance
+
+The original six global engineering skill snapshots are recorded by the commits linked in their table. Before updating a skill, review upstream changes and confirm compatibility with the app's installed Expo version. Keep the local architecture standard in control of configuration, dependency decisions, security and release behavior. Record the source revision for updated snapshots. Load only task-relevant engineering references to keep context focused.
